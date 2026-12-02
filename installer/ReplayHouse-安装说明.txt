@@ -1,0 +1,15 @@
+牌谱屋 · 酒馆战棋
+
+当前版本请从 https://replay-house-hidrse.pages.dev/download/plugin.exe 下载 EXE。
+关闭炉石后运行安装器。完整数据上传默认勾选，可在安装时取消。
+以下步骤适用于旧版 ZIP 安装包。
+
+1. 关闭炉石，解压整个 ZIP，再双击 Install-ReplayHouse.cmd。
+2. 提示安装时输入 Y。第一次安装会下载并校验上游 Replay Watcher。炉石装在受保护目录时，请右键以管理员身份运行安装脚本。
+3. 从战网重新启动炉石。已结算的酒馆战棋对局会自动上传到牌谱屋，无需登录或填令牌。
+
+网站：https://hs-replay-house.hs-replay-house.workers.dev
+
+牌谱包含场面、手牌、回合和名次，可公开访问。原始录制、游戏账号和会话凭据留在本机。
+如需关闭上传，在炉石目录下打开 BepInEx/config/com.testhsserver.puzzlebridge.cfg，将 [Cloud] 的 Enabled 改为 false，再重启炉石。
+若本机无法直接访问 workers.dev，可在同一配置的 [Cloud] 中填入本机已可用的 HTTP 代理地址 Proxy。

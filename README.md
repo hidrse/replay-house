@@ -1,78 +1,60 @@
-# HS Replay Watcher
+# 牌谱屋 · Replay House
 
-Watch your Hearthstone Battlegrounds games again, inside the game. Every game you play is recorded, and the
-**Replays** page in the Battlegrounds lobby plays any of them back in the real client: jump to any moment, step
-through a fight, or watch at up to x4.
+牌谱屋基于 HS Replay Watcher，为炉石传说酒馆战棋提供游戏内回放、自动同步和网页分享。每局牌谱都有独立的 UUID。打开对应网页即可按回合、事件或时间轴回放。
 
-**Beta.** Expect rough edges, and please report them: the bug button opens a
-[bug report](../../issues) with the details already filled in.
+[打开牌谱屋](https://replay-house-hidrse.pages.dev/) · [下载 Windows 安装包](https://replay-house-hidrse.pages.dev/download/plugin.exe) · [GitHub 版本发布](../../releases)
 
-![The Replays page: the Recent tab, one card per game with hero, hero powers, trinkets, final board and hand, place, date and length](images/replays-page.webp)
+## 安装和使用
 
-![A replay in the shop, with the replay bar and its timeline at the top of the screen](images/replay-bar.webp)
+1. 关闭炉石传说，下载并运行 `ReplayHouse-Setup-<版本>.exe`。如安装器没有自动识别游戏目录，选择包含 `Hearthstone.exe` 的文件夹。
+2. 安装器默认勾选 **Upload complete replay data**（上传完整数据）。启用后，插件会从电脑上已有和后续的本地录制中提取已确认的决策，用于训练。可在安装时取消勾选。
+3. 从战网启动炉石，完成一场酒馆战棋对局。插件会定期扫描录制目录，同步已经结算的对局。上传日志中的 `Replay uploaded` 会给出该局的网页链接。
+4. 在游戏内打开酒馆战棋的 **Replays** 页面查看本地牌谱，或打开牌谱屋网页查看和分享已经上传的对局。
 
-<p>
-<a href="images/replays-fr.webp"><img src="images/replays-fr.webp" width="32%" alt="The Replays page in French: the Imported tab"></a>
-<a href="images/replays-zh-tw.webp"><img src="images/replays-zh-tw.webp" width="32%" alt="The Replays page in Traditional Chinese: the Imported tab"></a>
-<a href="images/replays-de.webp"><img src="images/replays-de.webp" width="32%" alt="The Replays page in German: the Recent tab with a game's final hand open"></a>
-</p>
+如果网页没有出现对局，检查炉石目录下的 `BepInEx/LogOutput.log`。搜索 `HS Replay Watcher loaded` 和 `Replay House`，确认插件已加载并查看最近同步结果。安装器和插件面向 Windows 版炉石传说。游戏更新后如插件无法加载，请查看 [GitHub 版本发布](../../releases)。
 
-- **Replays page:** one card per game — hero, hero powers, trinkets, final board and hand, place, date and
-  length. Hover an icon to read it as it ended the game. **Watch** plays the game back.
-- **Replay bar:** previous/next event and turn, pause, speed, and a timeline of the whole game with its fights
-  marked. Drag it anywhere or shrink it to its buttons; **F10** hides it.
-- **Keys:** **Space** pause · **←/→** event · **Ctrl+←/→** turn · **Enter/Backspace** one step · **+/−** speed.
-- **Recent, Saved and Imported**, as tabs in the page's title. The **star** keeps a game in a folder of your own,
-  outside the Hearthstone folder, where updates and reinstalls can't reach it.
-- **Share** a game with the arrow next to its place: it lands on your clipboard as a file. **Ctrl+V** on the
-  Replays page takes one back, as does **Import**, which also reads a `Power.log` from Hearthstone's `Logs`.
-- **In Hearthstone's language:** English, Deutsch, Français, Italiano, Español (EU and AL), Português (BR), Polski,
-  日本語, 한국어, 简体中文, 繁體中文 and ไทย; a Russian client shows English. For English in any client, set
-  `Language = enUS` under `[Localization]` in `BepInEx\config\com.testhsserver.puzzlebridge.cfg`. A word that reads
-  wrong in yours? Report it with the bug button.
+## 下载牌谱
 
-![The Imported tab: games imported from shared files and from a Power.log, each with a bin in place of its star](images/replays-imported.webp)
+| 下载入口 | 内容 |
+| --- | --- |
+| 首页「下载基本数据」 | 网站公开的牌谱时间轴 |
+| 单局「下载本局」 | 该局的公开时间轴 |
+| 首页「下载完整数据」 | 合并导出已获授权公开完整数据的对局 |
+| 单局「下载完整数据」 | 该局时间轴和已确认的决策，仅在该局获授权公开后显示 |
 
-![A hero power hovered on a card: Whodunit? beside the quest it was traded for, Round Up the Suspects, and that quest's reward, Temporal Tampering](images/hover-cards.webp)
+基本数据包含回合、牌面状态和可识别的对手阵容。完整数据额外包含决策前可重建的状态、服务端选项和实际选择。决策记录用于训练前的数据准备，原始录制文件留在本机。
 
-## Install
+## 上传设置
 
-Download `HSReplayWatcher-Setup-<version>.exe` from [Releases](../../releases), close Hearthstone and run it.
-Windows may warn about an unknown publisher (the setup isn't signed): choose **More info → Run anyway**. Then
-start Hearthstone from Battle.net as usual.
+安装后可编辑炉石目录下的 `BepInEx/config/com.testhsserver.puzzlebridge.cfg`，保存后重启游戏。
 
-The setup brings [BepInEx](https://github.com/BepInEx/BepInEx), the mod loader, if your Hearthstone doesn't have
-it yet; one that's already there is left as it is. **Windows, Hearthstone for PC** (made for patch 37.0).
+| `[Cloud]` 设置 | 用途 |
+| --- | --- |
+| `Enabled` | 设为 `false` 可关闭所有云上传 |
+| `TrainingEnabled` | 设为 `false` 可关闭完整数据上传 |
+| `Origin` | 上传站点的 HTTPS 根地址 |
+| `Proxy` | 本机已配置的 HTTPS 请求代理，可留空 |
 
-No **Replays** button? Check that `BepInEx\LogOutput.log` in your Hearthstone folder contains
-`HS Replay Watcher loaded`. After a Hearthstone patch the watcher can stop working until it's updated.
+基础时间轴会公开显示。训练记录存放在私有存储中，只有授权公开的记录才会进入网站的完整数据下载。
 
-## Reporting a bug
+## 源码和构建
 
-Click the bug on the replay bar, or left of **Back** on the Replays page. It takes a screenshot, opens a
-pre-filled issue (you need a GitHub account) and puts the files to attach in a folder: press **Ctrl+V** in the
-issue to paste the screenshot, drag the game and the logs in from the folder, and say what went wrong.
+| 路径 | 内容 |
+| --- | --- |
+| `plugin/` | BepInEx 插件和 Windows 同步入口 |
+| `hsserver/` | 本地回放、牌谱转换和训练数据提取 |
+| `installer/` | Windows 安装器和构建脚本 |
 
-Nothing leaves your PC on its own — the bug button only opens a page in your browser. A game you share or attach
-is a copy with your account's session passwords and your PC's name and device id removed, and it replays exactly
-as yours does; a file you import is checked line by line, and only a clean copy rebuilt from it is kept.
+在 Windows 上准备 .NET SDK、Inno Setup 6 编译器和已安装的炉石传说，然后在仓库根目录运行构建命令。
 
-## Uninstall
+```powershell
+.\installer\build-replay-house.ps1 -HsDir "D:\Games\Hearthstone" -Compiler "C:\Tools\Inno Setup 6\ISCC.exe"
+```
 
-Windows Settings → Apps → HS Replay Watcher → Uninstall. BepInEx goes too, unless another mod still uses it or it
-was there before. Your games stay in the folder you chose (or in `%LOCALAPPDATA%\HS Replay Watcher` if you never
-chose one); delete it to remove them as well.
+构建脚本校验上游安装器的 SHA-256，然后把新安装包写入 `installer/out/`。可用 `python -m tools.check_cloud_sync` 运行云同步检查。
 
-## About
+## 上游与许可证
 
-An unofficial, client-side mod, not supported by Blizzard. It records a game by keeping a copy of the messages
-between the game server and your client, and plays a replay from a small server on your own PC; it never changes
-a live match.
+本项目基于 [RTantrumR/HS_ReplayWatcher](https://github.com/RTantrumR/HS_ReplayWatcher)，增加云同步、网页牌谱屋、训练数据导出和配套安装器。上游的游戏内回放说明见 [原项目 README](README.upstream.md)。
 
-Copyright 2026 TantrumUA(RTantrumR). Licensed under the [Apache License 2.0](LICENSE); see [NOTICE](NOTICE).
-Hearthstone's art, fonts and text that the watcher shows stay Blizzard's: they're loaded from your own
-installation, and the license doesn't cover them. Built on [BepInEx](https://github.com/BepInEx/BepInEx) and
-[HarmonyX](https://github.com/BepInEx/HarmonyX), with Python's embeddable package for the replay server.
-
-Not affiliated with or endorsed by Blizzard Entertainment. Hearthstone is a trademark of Blizzard
-Entertainment, Inc.
+项目采用 [Apache License 2.0](LICENSE)。上游署名、第三方组件和游戏素材说明见 [NOTICE](NOTICE)。

@@ -1,3 +1,4 @@
+// Modified for Replay House to configure cloud uploads and apply the installer's training upload selection.
 using HsPuzzleBridge.Localization;
 using System;
 using System.IO;
@@ -9,7 +10,7 @@ using UnityEngine;
 
 namespace HsPuzzleBridge
 {
-    [BepInPlugin("com.testhsserver.puzzlebridge", "HS Replay Watcher", "0.30.0")]
+    [BepInPlugin("com.testhsserver.puzzlebridge", "HS Replay Watcher", "0.30.5")]
     public class Plugin : BaseUnityPlugin
     {
         internal static Plugin Instance;
@@ -37,6 +38,16 @@ namespace HsPuzzleBridge
                 "until then %LOCALAPPDATA%\\HS Replay Watcher\\Recordings.");
             RecordLocalSessions = Config.Bind("Recorder", "RecordLocalSessions", false,
                 "Also record connections to the local replay server (watching a replay); a dev aid.");
+            CloudReplaySync.Enabled = Config.Bind("Cloud", "Enabled", true,
+                "Automatically publish completed Battlegrounds board timelines to Replay House. The published timelines can be viewed by anyone.");
+            CloudReplaySync.TrainingEnabled = Config.Bind("Cloud", "TrainingEnabled",
+                File.Exists(Path.Combine(InstallDir, "training-opt-in")),
+                "Contribute confirmed actions and decision menus from existing local recordings to the private training store.");
+            ApplyTrainingUploadSelection();
+            CloudReplaySync.Origin = Config.Bind("Cloud", "Origin", CloudReplaySync.DefaultOrigin,
+                "Replay House HTTPS origin. An empty origin uses the default Replay House.");
+            CloudReplaySync.Proxy = Config.Bind("Cloud", "Proxy", "",
+                "Optional HTTP proxy URL for Replay House uploads. Empty uses the system/Python default.");
             LocalServerHost = Config.Bind("LocalServer", "Host", "127.0.0.1", "Local game server address.");
             LocalServerPort = Config.Bind("LocalServer", "Port", 3724, "Local game server port.");
             LocalGameHandle = Config.Bind("LocalServer", "GameHandle", 1, "Game handle sent in the handshake (must be non-zero).");
@@ -94,6 +105,33 @@ namespace HsPuzzleBridge
         }
 
         /// <summary>What the installer adds beside BepInEx: the replay server and its Python.</summary>
+        private void ApplyTrainingUploadSelection()
+        {
+            var selectionPath = Path.Combine(InstallDir, "training-selection");
+            if (!File.Exists(selectionPath)) return;
+
+            try
+            {
+                if (!bool.TryParse(File.ReadAllText(selectionPath), out var enabled))
+                {
+                    Log.LogWarning("Invalid training upload selection.");
+                    return;
+                }
+
+                CloudReplaySync.TrainingEnabled.Value = enabled;
+                Config.Save();
+                File.Delete(selectionPath);
+            }
+            catch (IOException ex)
+            {
+                Log.LogWarning($"Could not apply the training upload selection: {ex.Message}");
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                Log.LogWarning($"Could not apply the training upload selection: {ex.Message}");
+            }
+        }
+
         private static string InstallDir => Path.Combine(Paths.BepInExRootPath, "HSReplayWatcher");
 
         internal static string DataDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HS Replay Watcher");
@@ -122,6 +160,7 @@ namespace HsPuzzleBridge
 
         private void Update()
         {
+            CloudReplaySync.Update();
             if (!FrameProbe.Value)
             {
                 LocalServer.Update();

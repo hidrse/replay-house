@@ -1,6 +1,9 @@
 HS Replay Watcher
 Copyright 2026 TantrumUA(RTantrumR)
 
+Replay House is a modified distribution that adds cloud replay synchronization, a web replay catalog,
+training data export, and a companion installer. The upstream attribution and license apply as described below.
+
 Licensed under the Apache License, Version 2.0 (see LICENSE). This covers the code, scripts and documentation
 in this repository; it does not cover the following:
 

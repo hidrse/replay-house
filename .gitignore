@@ -20,3 +20,12 @@ CLAUDE.md
 
 # The pseudo-locale tools/check_strings.py --pseudo writes for fit tests (never shipped)
 plugin/lang/xxXX.json
+
+# Local infrastructure and secrets
+/cloudflare/
+.wrangler/
+.dev.vars*
+.env
+.env.*
+installer/out/
+installer/cache/

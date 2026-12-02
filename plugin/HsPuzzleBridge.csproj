@@ -1,10 +1,11 @@
+<!-- Modified for Replay House plugin builds and versioning. -->
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>com.testhsserver.puzzlebridge</AssemblyName>
     <Product>HS Replay Watcher</Product>
-    <Version>0.30.0</Version>
+    <Version>0.30.5</Version>
     <LangVersion>latest</LangVersion>
     <RootNamespace>HsPuzzleBridge</RootNamespace>
     <RestoreAdditionalProjectSources>
