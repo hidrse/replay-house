@@ -81,7 +81,7 @@ def option_row(option):
 
 
 def action_family(card, entity_id, before, tags):
-    if card == "TB_BaconShop_DragBuy":
+    if card in ("TB_BaconShop_DragBuy", "TB_BaconShop_DragBuy_Spell"):
         return "buy"
     if card == "TB_BaconShop_DragSell":
         return "sell"
